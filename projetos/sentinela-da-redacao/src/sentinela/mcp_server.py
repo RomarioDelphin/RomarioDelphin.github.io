@@ -19,6 +19,8 @@ from . import __version__
 from .core import audit, similarity, cities, numbers, norm
 from .ledger import Ledger
 from .revenue import Funnel, PRICE_TABLE, GUARDRAILS, quote, affiliate_math
+from .autopilot import build_plan
+from .family import roster, council
 
 PROTOCOL_VERSIONS = ("2025-03-26", "2024-11-05")
 
@@ -86,6 +88,23 @@ TOOLS = [
     {"name": "funnel_stats",
      "description": "Conversão real: leads por estágio, valor fechado e % de conversão. Dinheiro, não vaidade.",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "family_roster",
+     "description": "A Família Sentinela: 9 agentes (Vigia, Editor, Redator, Jurídico, Questionador, "
+                    "Auditor, Caçador, Tesoureiro, Cronista), mandatos e trilhos de liberdade.",
+     "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "family_council",
+     "description": "Conselho da família: cada agente vota na pauta e nas oportunidades zero-caixa; "
+                    "um bloqueio trava (gate BLOQUEADO). Diário e próximas ações.",
+     "inputSchema": {"type": "object", "properties": {
+         "pauta": PAUTA_SCHEMA,
+         "opportunities": {"type": "array", "items": {"type": "object"},
+                           "description": "Oportunidades descobertas (custo, prazo, fonte oficial)"}}}},
+    {"name": "autopilot_plan",
+     "description": "Autopilot zero-caixa: fila ordenada de oportunidades, rejeitando custo>0, "
+                    "oferecer serviço, abordagem fria, mineração, sem fonte ou prazo vencido.",
+     "inputSchema": {"type": "object", "properties": {
+         "opportunities": {"type": "array", "items": {"type": "object"}}},
+         "required": ["opportunities"]}},
     {"name": "affiliate_math",
      "description": "Conta fechada de afiliado: comissão/venda, vendas e cliques para a meta, regra matar/escalar 14 dias.",
      "inputSchema": {"type": "object", "properties": {
@@ -149,6 +168,13 @@ class SentinelaMCP:
             return self.funnel.move(int(args["lead_id"]), args["stage"])
         if name == "funnel_stats":
             return self.funnel.stats()
+        if name == "family_roster":
+            return roster()
+        if name == "family_council":
+            return council(pauta=args.get("pauta"), opportunities=args.get("opportunities"),
+                           history=self.ledger.history())
+        if name == "autopilot_plan":
+            return build_plan(args.get("opportunities") or [])
         if name == "affiliate_math":
             return affiliate_math(float(args["price_brl"]), float(args["commission_pct"]),
                                   float(args.get("target_brl", 100)),

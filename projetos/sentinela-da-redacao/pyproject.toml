@@ -3,8 +3,8 @@ requires=["setuptools>=61"]
 build-backend="setuptools.build_meta"
 [project]
 name="sentinela-redacao"
-version="0.2.0"
-description="Auditor de redação regional + servidor MCP + motor de receita legal (tabela aprovada, só inbound)"
+version="0.3.0"
+description="Família de agentes da redação regional: auditor, autopilot zero-caixa, MCP e receita legal"
 requires-python=">=3.10"
 license={text="MIT"}
 [project.scripts]

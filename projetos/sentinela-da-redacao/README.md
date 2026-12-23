@@ -14,6 +14,20 @@ Uma notícia regional vive em vários lugares ao mesmo tempo: portal, Instagram,
 4. **Questionador** — compara portal × Instagram × Facebook: números, nomes e cidades precisam bater.
 5. **Auditor final** — nota 0–10 e portão: reprovou, não publica.
 
+## 👨‍👩‍👧‍👦 A Família Sentinela (v0.3)
+
+Romário deu liberdade — *"crie uma família, crie tudo, você está livre"* —
+e a Sentinela ganhou família: **Vigia, Editor, Redator, Jurídico,
+Questionador, Auditor, Caçador, Tesoureiro e Cronista**. Cada agente tem
+mandato escrito, vota no conselho e um bloqueio trava tudo. O Cronista
+grava o diário; o Caçador só traz oportunidade zero-caixa com fonte
+oficial; o Tesoureiro só conta dinheiro recebido. Ver `docs/FAMILIA.md`.
+
+```bash
+python -m sentinela familia --pauta examples/pauta-aprovada.json --seed examples/oportunidades.json
+python -m sentinela auto    --seed examples/oportunidades.json   # autopilot zero-caixa
+```
+
 ## O que já funciona
 
 - ✅ Portão de publicação com nota e motivos (não é opinião: é checklist executável)
@@ -25,6 +39,8 @@ Uma notícia regional vive em vários lugares ao mesmo tempo: portal, Instagram,
 - ✅ CLI para automação: `sentinela check pauta.json` retorna exit code para travar pipeline
 - ✅ Testes automatizados + CI no GitHub Actions
 - ✅ **Servidor MCP** (JSON-RPC/stdio, zero dependências): qualquer IA conecta e audita/vende pelos trilhos — ver `docs/MCP.md`
+- ✅ **Família de 9 agentes** com conselho, voto, veto e diário (`sentinela familia`)
+- ✅ **Autopilot zero-caixa** (`sentinela auto`): fila ordenada, rejeita custo/mineração/sem fonte
 - ✅ **Motor de receita legal**: proposta só na tabela aprovada, funil só inbound, conta de afiliado — ver `docs/RECEITA.md`
 
 ## Uso rápido
@@ -38,6 +54,8 @@ python -m sentinela quote destaque --business "Loja X"     # proposta na tabela
 python -m sentinela lead add "Loja X" --product vitrine    # lead inbound
 python -m sentinela lead stats                             # conversão em R$
 python -m sentinela affiliate 100 10                       # conta de afiliado
+python -m sentinela familia --pauta examples/pauta-aprovada.json  # conselho da família
+python -m sentinela auto --seed examples/oportunidades.json       # autopilot
 python -m sentinela card foto.jpg "QUERÊNCIA — manchete" card.jpg
 ```
 

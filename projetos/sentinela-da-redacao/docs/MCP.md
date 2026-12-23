@@ -39,3 +39,8 @@ A Sentinela deixa de ser um script que eu lembro de rodar e vira uma
 **capacidade permanente**: qualquer agente, IDE ou automação que conecte
 passa a auditar antes de publicar e a vender só dentro da tabela —
 mesmo com pressa, mesmo sem mim. O trilho está no código, não na memória.
+
+
+## v0.3 — família e autopilot
+
+Novas ferramentas: `family_roster` (9 agentes e trilhos), `family_council` (votos + portão) e `autopilot_plan` (fila zero-caixa). Total: 13 ferramentas.

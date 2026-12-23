@@ -21,6 +21,12 @@ def main(argv=None):
     a2=sub.add_parser("affiliate",help="conta fechada de afiliado")
     a2.add_argument("price",type=float); a2.add_argument("commission_pct",type=float)
     a2.add_argument("--target",type=float,default=100); a2.add_argument("--conversion",type=float,default=2)
+    au=sub.add_parser("auto",help="auto-programação: monta a fila zero-caixa e rejeita o que quebra as regras")
+    au.add_argument("--seed",default="examples/oportunidades.json")
+    au.add_argument("--out",default="plano-auto.md"); au.add_argument("--state",default="plano-auto.json")
+    fa=sub.add_parser("familia",help="conselho da família de agentes (votos + portão + diário)")
+    fa.add_argument("--pauta",default=""); fa.add_argument("--seed",default="examples/oportunidades.json")
+    fa.add_argument("--out",default="familia.md")
     a=p.parse_args(argv)
     if a.cmd=="check":
         pauta=json.load(open(a.file,encoding="utf-8")); led=Ledger(a.db)
@@ -37,6 +43,17 @@ def main(argv=None):
         r=quote(a.product,a.business,a.context); _print(r); return 0 if r["ok"] else 2
     if a.cmd=="affiliate":
         r=affiliate_math(a.price,a.commission_pct,a.target,a.conversion); _print(r); return 0 if r["ok"] else 2
+    if a.cmd=="auto":
+        from .autopilot import run; plan=run(a.seed,a.out,a.state)
+        _print({"ok":True,"tasks":len(plan["tasks"]),"rejected":len(plan["rejected"]),
+                "first":plan["tasks"][0]["title"] if plan["tasks"] else None,
+                "out":a.out,"state":a.state}); return 0
+    if a.cmd=="familia":
+        from .family import run as family_run
+        r=family_run(a.pauta or None, a.seed or None, a.out)
+        _print({"ok":True,"gate":r["gate"],"family_size":r["family_size"],
+                "votes":r["votes"],"actions":r["actions"],"out":a.out})
+        return 0 if r["gate"]=="LIBERADO" else 2
     if a.cmd=="lead":
         f=Funnel(a.db)
         if a.action=="add": r=f.add(a.args[0],a.channel,a.product)

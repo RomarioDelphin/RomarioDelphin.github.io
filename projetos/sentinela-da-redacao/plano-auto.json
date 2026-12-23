@@ -1,0 +1,57 @@
+{
+  "generated_for": "2026-12-22",
+  "rule": "zero caixa, sem oferecer serviço, sem abordagem fria, só fonte oficial",
+  "tasks": [
+    {
+      "order": 1,
+      "title": "Desenrola Inova Itaú/Cubo",
+      "score": 11656.25,
+      "prize_brl": 373000,
+      "deadline": "2027-01-15",
+      "days_left": 24,
+      "owner": "romario+muse",
+      "next_action": "só inscrever se MEI for aceito e equipe 3-5 fechar sem custo",
+      "source_url": "https://feito.itau.com.br/desenrola-inova-desafio-educacao-financeira",
+      "self_check": "antes de agir: fonte confere? custo segue R$ 0? prazo aberto?"
+    },
+    {
+      "order": 2,
+      "title": "Prêmio Imprensa CVM — reportagem regional",
+      "score": 7500.0,
+      "prize_brl": 15000,
+      "deadline": "2026-12-31",
+      "days_left": 9,
+      "owner": "muse",
+      "next_action": "publicar reportagem regional elegível na automação até 31/12 e inscrever até 29/01/2027",
+      "source_url": "https://www.gov.br/cvm/pt-br/assuntos/noticias/2026/atencao-jornalistas-inscricoes-abertas-para-o-20o-premio-imprensa",
+      "self_check": "antes de agir: fonte confere? custo segue R$ 0? prazo aberto?"
+    },
+    {
+      "order": 3,
+      "title": "Callin.io Hackathon — agente Sentinela",
+      "score": 1031.25,
+      "prize_brl": 5500,
+      "deadline": "2027-01-07",
+      "days_left": 16,
+      "owner": "romario+muse",
+      "next_action": "Romário cadastra na plataforma; Muse entrega agente que só confirma com prova",
+      "source_url": "https://callin.io/pt-br/hackathon",
+      "self_check": "antes de agir: fonte confere? custo segue R$ 0? prazo aberto?"
+    }
+  ],
+  "rejected": [
+    {
+      "title": "Minerar cripto",
+      "reasons": [
+        "tipo proibido: mining"
+      ]
+    },
+    {
+      "title": "Concurso com taxa",
+      "reasons": [
+        "custa dinheiro (caixa zero)"
+      ]
+    }
+  ],
+  "money_received_brl": 0
+}
